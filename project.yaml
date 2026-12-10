@@ -1,28 +1,32 @@
 # .project metadata for KubeEdge
 # Documentation: https://github.com/cncf/automation/tree/main/utilities/dot-project
 
-# TODO: Set identity_type under legal (has_dco, has_cla)
-# TODO: Add package_managers if distributed via registries
-
 schema_version: "1.0.0"
 slug: "kubeedge"
 name: "KubeEdge"
 description: "A Kubernetes Native Edge Computing Framework"
 type: "project"
-project_lead: "zc2638" # TODO: AUTO-DETECTED — please verify
-slack_channels: # TODO: AUTO-DETECTED — please verify the channel(s) below
-  - name: "#dashboard"
+project_lead: "kevin-wangzefeng"
+slack_channels:
+  - name: "#kubeedge"
+    workspace: "cncf"
+    link: "https://cloud-native.slack.com/archives/C066UJZJKQE"
     primary: true
 
 maturity_log:
-  - phase: "graduated"
+  - phase: "sandbox"
     date: "2019-03-18T00:00:00Z"
-    issue: "https://github.com/cncf/toc/pull/1165" # TODO: AUTO-DETECTED — please verify
+    issue: "https://github.com/cncf/toc/pull/205"
+  - phase: "incubating"
+    date: "2020-09-16T00:00:00Z"
+    issue: "https://github.com/cncf/toc/pull/461"
+  - phase: "graduated"
+    date: "2024-09-11T00:00:00Z"
+    issue: "https://github.com/cncf/toc/pull/1165"
 
-repositories: # TODO: AUTO-DETECTED primary — please verify
+repositories:
   - url: "https://github.com/kubeedge/kubeedge"
     primary: true
-    # tags: [core, sig-apps] # Optional
 
 website: "https://kubeedge.io/en/"
 
@@ -31,13 +35,28 @@ artwork: "https://github.com/cncf/artwork/tree/main/projects/kubeedge"
 adopters:
   path: "https://github.com/kubeedge/kubeedge/blob/master/ADOPTERS.md"
 
-
-# TODO: Add package manager identifiers if your project is distributed via registries
-# package_managers:
-#   docker: "kubeedge/kubeedge"
+package_managers:
+  docker:
+    - "kubeedge/cloudcore"
+    - "kubeedge/admission"
+    - "kubeedge/edgesite-agent"
+    - "kubeedge/edgesite-server"
+    - "kubeedge/csidriver"
+    - "kubeedge/iptables-manager"
+    - "kubeedge/iptables-manager-nft"
+    - "kubeedge/installation-package"
+    - "kubeedge/controller-manager"
+  go:
+    - "github.com/kubeedge/kubeedge"
+    - "github.com/kubeedge/api"
 
 social:
   twitter: "https://twitter.com/KubeEdge"
+
+audits:
+  - date: "2022-07-11T00:00:00Z"
+    type: "security"
+    url: "https://github.com/kubeedge/community/blob/master/sig-security/sig-security-audit/KubeEdge-security-audit-2022.pdf"
 
 security:
   policy:
@@ -49,7 +68,9 @@ governance:
   contributing:
     path: "https://github.com/kubeedge/kubeedge/blob/master/CONTRIBUTING.md"
   code_of_conduct:
-    path: "https://github.com/kubeedge/kubeedge/blob/master/CODE_OF_CONDUCT.md"
+    path: "https://github.com/kubeedge/community/blob/master/CODE_OF_CONDUCT.md"
+  governance_doc:
+    path: "https://github.com/kubeedge/community/blob/master/GOVERNANCE.md"
 
 legal:
   license:
